@@ -1,0 +1,82 @@
+﻿* {
+    color: white;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+h1 {
+    font-family: 'Montserrat';
+    font-size: 1.2rem;
+}
+
+a,
+p,
+label {
+    font-family: 'Nunito';
+    font-size: 0.7rem;
+}
+
+a {
+    color: white;
+}
+
+.cinza {
+    color: rgba(164, 155, 155, 0.789)
+}
+
+.titulo1 {
+    padding-top: 1rem;
+}
+
+.fonte2 {
+    padding-top: 1rem;
+}
+
+.Principal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+article {
+    margin-top: 16rem;
+}
+
+img {
+    width: 160px;
+}
+
+.article1 {
+    width: 25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.input {
+    background-color: rgba(0, 0, 0, 0.339);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.article2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgba(74, 71, 71, 0.26);
+    padding: 36px;
+    width: 16rem;
+}
+
+.submit {
+    background-color: blueviolet;
+    color: white;
+}

@@ -1,0 +1,5 @@
+wwwroot\css\cadastro.css
+wwwroot\css\login.css
+wwwroot\css\portal.css
+wwwroot\img\logo-balta.png
+wwwroot\img\portal.png

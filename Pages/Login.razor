@@ -1,0 +1,72 @@
+﻿@page "/login"
+@using TesteBlazorServer.Models
+@using Microsoft.AspNetCore.Components.Forms
+@inject TesteBlazorServer.Services.UserService UserService
+@inject NavigationManager Nav
+
+<HeadContent>
+    <link rel="stylesheet" href="/css/login.css"/>
+</HeadContent>
+
+<body>
+    <section class="Principal">
+        <article class="article1">
+            <img src="/img/logo-balta.png" alt="Logo-balta.io">
+            <h1 class="titulo1">Junte-se a outros mais de 15 mil programadores</h1>
+            <p class="cinza fonte1">Nao possui uma conta?<a href="#"><span class="italico">Clique aqui</span></a></p>
+            <p class="cinza fonte2">balta.io - v3.0.16</p>
+        </article>
+        <article class="article2">
+            <h1>Faça seu login</h1>
+
+
+            <EditForm Model="@user" OnValidSubmit="FazerLogin">
+                <DataAnnotationsValidator/>
+
+            <div>
+                <label for="email-input" class="cinza">E-mail</label>
+                <InputText @bind-Value="user.Email" class="input"/>
+
+            </div>
+            <div>
+                <label for="password-input" class="cinza">Senha</label>
+                <InputText @bind-Value="user.Password" type="password" class="input"/>
+            </div>
+
+            <div>
+                <input type="submit" value="Entrar" class="input submit">
+            </div>
+            </EditForm>
+            
+            @if (!string.IsNullOrEmpty(message))
+            {
+                <p style ="color: lightgreen; font-weight:bold;">@message</p>
+            }
+
+            <a href="#">Esqueceu a senha?</a>
+        </article>
+
+    </section>
+
+</body>
+
+@code{
+    private User user = new();
+    private string message = string.Empty;
+
+    private void FazerLogin()
+    {
+        var ok = UserService.Login(user.Email, user.Password);
+        if (ok)
+        {
+            Nav.NavigateTo("/portal");
+        }
+        else
+        {
+            StateHasChanged();
+            message = "Email ou senha incorretos.";
+        }
+    }
+
+ }
+
